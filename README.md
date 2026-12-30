@@ -19,6 +19,33 @@
 
 React 19, React Router 7, Vite 8, JavaScript, CSS, Supabase(PostgreSQL, Auth), Lucide 아이콘, Playwright(테스트)
 
+### Supabase를 쓴 이유
+
+미션에서 고를 수 있는 Supabase와 Firebase 가운데 Supabase를 썼습니다.
+
+- **데이터 모양**: 프롬프트는 제목, 내용, 분류처럼 항목이 늘 같아서 표 하나로 충분합니다. Supabase는 표 형태의 PostgreSQL이고, Firebase의 Firestore는 문서 형태입니다.
+- **규칙을 한 파일로**: 표, 허용할 분류, 접근 규칙을 `schema.sql`에 모아 두고 그대로 다시 만들 수 있습니다.
+- **로그인과 연결**: "자기 글만 볼 수 있다"는 규칙을 로그인 정보와 이어 데이터베이스에서 지킵니다(RLS).
+
+### 연결하면서 어려웠던 점
+
+| 겪은 일 | 원인 | 해결 |
+|---|---|---|
+| 없는 주소(`/prompts/abc`)를 열면 "없는 글"이 아니라 조회 실패로 나옴 | id가 정해진 형식(UUID)이 아니면 Supabase가 `22P02` 오류를 돌려줌 | `lib/data.js`에서 이 오류만 "없는 글"로 처리 |
+| 배포한 뒤에도 가입 메일의 링크가 내 컴퓨터 주소로 설정돼 있음 | Supabase의 Site URL 기본값이 localhost | Site URL을 배포 주소로 변경 |
+| 다른 사람은 가입 확인 메일을 받기 어려움 | Supabase 기본 메일은 프로젝트 구성원에게만 발송됨 | 아직 남은 문제. 외부 메일 서비스(SMTP)를 연결하면 해결됨 |
+
+## 배포 확인
+
+공개 주소에서 등록, 조회, 수정, 삭제가 모두 정상 동작하는 것을 확인했습니다. 요청별 응답과 화면은 [docs/deploy-check.md](docs/deploy-check.md)에 있습니다.
+
+| 동작 | 응답 | 결과 |
+|---|---|---|
+| 등록 | `POST` 201 | 상세 화면으로 이동 |
+| 조회 | `GET` 200 | 상세와 목록에 표시 |
+| 수정 | `PATCH` 200 | 바뀐 제목 표시 |
+| 삭제 | `DELETE` 200 | 목록에서 사라짐 |
+
 ## 실행 방법
 
 Node.js 22.12 이상이 필요합니다.
@@ -76,6 +103,27 @@ src/
   lib/lang.jsx         한국어·영어 전환(Context)
 schema.sql             표와 접근 규칙(RLS)
 ```
+
+### 나눈 기준
+
+- **pages**: 주소 하나에 화면 하나. 어떤 조각을 놓을지만 정합니다.
+- **components**: 두 곳 이상에서 쓰거나 따로 상태가 필요한 조각. `Card`는 목록과 상세에서, `PromptForm`은 등록과 수정에서 함께 씁니다.
+- **hooks**: 화면 모양과 상관없는 일. `usePrompts`로 조회를 빼내서 목록과 상세가 같은 조회 코드를 씁니다.
+
+### props와 state가 오가는 길
+
+```text
+Library (state: 목록, 검색어, 분류)
+  └─ Card          ← props: item(글 하나), onChange(바뀐 글을 알릴 함수)
+       └─ Favorite ← props: item, onChange
+            별을 누름 → Supabase에 저장 → onChange(새 글) → Library의 목록이 바뀜 → 별 색이 바뀜
+```
+
+값은 위에서 아래로 props로 내려가고, 바뀐 내용은 `onChange`를 불러 위로 올라갑니다.
+
+### 등록 기능 하나를 따라가면
+
+`/prompts/new` 주소 → `New` 화면 → `PromptForm`에 입력(`title`, `body` 상태) → 저장 버튼(`submit`) → `busy`가 켜져 폼이 잠김 → Supabase에 저장 → `/prompts/:id`로 이동 → `usePrompts(id)`가 조회 → `Card` 표시
 
 ## 상태가 바뀌면 화면이 바뀌는 곳
 
