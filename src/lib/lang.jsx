@@ -89,6 +89,7 @@ export function LangProvider({ children }) {
     localStorage.getItem("lang") === "en" ? "en" : "ko",
   );
   const en = lang === "en";
+  // 언어가 바뀔 때마다 실행해 다음 방문에도 같은 언어로 보이게 저장합니다.
   useEffect(() => {
     localStorage.setItem("lang", lang);
     document.documentElement.lang = lang;

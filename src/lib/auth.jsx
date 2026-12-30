@@ -8,6 +8,7 @@ export function AuthProvider({ children }) {
   const { t } = useLang(),
     [user, setUser] = useState(undefined),
     [error, setError] = useState(false);
+  // 처음 한 번만 실행해 로그인 변화를 지켜보고, 끝날 때 지켜보기를 멈춥니다.
   useEffect(() => {
     if (demo) {
       setUser(sessionStorage.getItem("demo") ? { email: "로컬 데모" } : null);

@@ -5,7 +5,8 @@ import { request } from "../lib/data";
 export function usePrompts(id) {
   const [state, set] = useState({}),
     [version, refresh] = useState(0);
-  // 화면이 처음 나타날 때, 그리고 id나 version이 바뀔 때만 다시 조회합니다.
+  // 실행되는 때: 화면이 처음 나타났을 때, 다른 글로 옮겨 id가 바뀔 때,
+  // "다시 시도"를 눌러 version이 바뀔 때. 검색이나 별표로는 다시 조회하지 않습니다.
   useEffect(() => {
     let live = true;
     set({});
