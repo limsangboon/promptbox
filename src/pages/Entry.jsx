@@ -1,6 +1,6 @@
 import React from "react";
 import { useParams } from "react-router-dom";
-import { usePrompts } from "../lib/data";
+import { usePrompts } from "../hooks/usePrompts";
 import { Back, Result, Card } from "../components/ui";
 import DeleteRow from "../components/DeleteRow";
 import PromptForm from "../components/PromptForm";

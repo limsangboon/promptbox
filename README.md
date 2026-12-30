@@ -70,7 +70,8 @@ src/
   pages/               Library(목록), Entry(상세·수정), New(등록), Login
   components/ui.jsx    Card, Badge, Favorite, CopyButton, Field, Message, Result, Back
   components/          PromptForm(등록·수정 폼), DeleteRow(삭제·수정 버튼)
-  lib/data.js          Supabase 요청, usePrompts 훅
+  hooks/               usePrompts(조회와 불러오기 상태), useLang(언어)
+  lib/data.js          Supabase 요청
   lib/auth.jsx         로그인 상태 공유(Context), 보호된 화면
   lib/lang.jsx         한국어·영어 전환(Context)
 schema.sql             표와 접근 규칙(RLS)

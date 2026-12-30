@@ -7,8 +7,9 @@ import {
   List,
   ArrowDownWideNarrow,
 } from "lucide-react";
-import { categories, usePrompts } from "../lib/data";
-import { useLang } from "../lib/lang";
+import { categories } from "../lib/data";
+import { usePrompts } from "../hooks/usePrompts";
+import { useLang } from "../hooks/useLang";
 import { Result, Card, Message } from "../components/ui";
 export default function Library({ favorites = false }) {
   const state = usePrompts(),

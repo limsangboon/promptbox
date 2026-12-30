@@ -2,7 +2,7 @@ import React, { useContext, useState } from "react";
 import { Navigate, useLocation } from "react-router-dom";
 import { Auth } from "../lib/auth";
 import { client, demo } from "../lib/data";
-import { useLang } from "../lib/lang";
+import { useLang } from "../hooks/useLang";
 import { Field } from "../components/ui";
 export default function Login() {
   const { user, startDemo } = useContext(Auth),

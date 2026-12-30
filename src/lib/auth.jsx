@@ -2,7 +2,7 @@ import React, { createContext, useContext, useEffect, useState } from "react";
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { Message } from "../components/ui";
 import { demo, client } from "./data";
-import { useLang } from "./lang";
+import { useLang } from "../hooks/useLang";
 export const Auth = createContext(null);
 export function AuthProvider({ children }) {
   const { t } = useLang(),

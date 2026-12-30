@@ -1,5 +1,4 @@
 import { createClient } from "@supabase/supabase-js";
-import { useState, useEffect } from "react";
 const url = import.meta.env.VITE_SUPABASE_URL,
   key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 export const demo = import.meta.env.DEV && !url && !key;
@@ -143,31 +142,4 @@ export async function request(method, id, values) {
   if (method === "get" && error?.code === "22P02") return null;
   if (error) throw error;
   return data;
-}
-export function usePrompts(id) {
-  const [state, set] = useState({}),
-    [version, refresh] = useState(0);
-  useEffect(() => {
-    let live = true;
-    set({});
-    request("get", id)
-      .then((data) => live && set({ data }))
-      .catch(
-        () =>
-          live &&
-          set({ error: "조회에 실패했습니다. 연결과 권한을 확인해 주세요." }),
-      );
-    return () => {
-      live = false;
-    };
-  }, [id, version]);
-  return {
-    ...state,
-    updateRow: (next) =>
-      set((s) =>
-        s.data ? { data: s.data.map((x) => (x.id === next.id ? next : x)) } : s,
-      ),
-    retry: () => refresh((v) => v + 1),
-    replace: (data) => set({ data }),
-  };
 }

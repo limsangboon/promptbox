@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useEffect, useState } from "react";
 // 화면 문구는 한국어를 기준으로 쓰고, 영어일 때 이 표에서 바꿉니다.
 const english = {
   보관함: "Library",
@@ -83,8 +83,7 @@ const english = {
     "Please check the Supabase URL and public key.",
   "404 · 페이지를 찾을 수 없습니다.": "404 · Page not found.",
 };
-const Lang = createContext(null);
-export const useLang = () => useContext(Lang);
+export const Lang = createContext(null);
 export function LangProvider({ children }) {
   const [lang, set] = useState(() =>
     localStorage.getItem("lang") === "en" ? "en" : "ko",

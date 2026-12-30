@@ -12,7 +12,7 @@ import {
   ArrowLeft,
 } from "lucide-react";
 import { categories, request } from "../lib/data";
-import { useLang } from "../lib/lang";
+import { useLang } from "../hooks/useLang";
 export const Notice = createContext(null);
 export function Badge({ category }) {
   const { t } = useLang(),

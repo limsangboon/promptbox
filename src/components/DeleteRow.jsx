@@ -1,7 +1,7 @@
 import React, { useContext, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { request } from "../lib/data";
-import { useLang } from "../lib/lang";
+import { useLang } from "../hooks/useLang";
 import { Notice } from "./ui";
 export default function DeleteRow({ id }) {
   const { t } = useLang(),
